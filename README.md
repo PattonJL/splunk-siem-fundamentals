@@ -1,6 +1,11 @@
 # Windows Security Event Analysis Lab
 
-This project demonstrates the collection, processing, ingestion, and analysis of Windows Security Event Logs using Splunk. The goal is to simulate a SOC-style investigation workflow and produce detections and findings based on real endpoint telemetry.
+This project demonstrates the collection, processing, ingestion, and analysis of Windows Security Event Logs using Splunk to simulate a SOC-style investigation workflow and produce detections and findings based on real endpoint telemetry.
+
+## Quick Links
+- Findings / write-up: [`notes/findings.md`](notes/findings.md)
+- Detection queries & explanations: [`queries/`](queries/)
+- Screenshots / evidence: [`screenshots/`](screenshots/)
 
 ---
 
@@ -46,6 +51,13 @@ The processed log data was ingested into Splunk using a dedicated index (`securi
 - `notes/detections.md` — SPL-based detections and explanations for what they identify and why they matter  
 - `queries/` — Screenshots of detection queries and results  
 - `screenshots/` — Supporting screenshots (event counts, raw examples, data processing steps)
+
+---
+
+## Detection Summary (SOC-style)
+- Repeated Event ID 4625 failed logons consistent with brute-force or password guessing activity
+- Event ID 4624 successful authentication following multiple failures (potential compromise indicator)
+- Event ID 4720 creation of a new local user account (possible persistence mechanism)
 
 ---
 
